@@ -1,0 +1,18 @@
+error_name: Pending Pod
+error_signature:
+  - "Pod is in Pending state"
+context: pod
+meaning: >
+  Pod cannot be scheduled to a node.
+common_causes:
+  - Insufficient resources on nodes
+  - Node selector mismatch
+  - Taints and tolerations mismatch
+  - PersistentVolumeClaim pending
+debug_steps:
+  - kubectl describe pod <pod>
+  - kubectl get nodes
+  - Check resource availability
+  - Verify node selectors and taints
+sources:
+  - Kubernetes Pod Lifecycle Docs

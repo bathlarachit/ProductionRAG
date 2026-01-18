@@ -1,0 +1,18 @@
+error_name: OOMKilled
+error_signature:
+  - "OOMKilled"
+  - "Container killed due to memory limit"
+context: pod
+meaning: >
+  Container was terminated because it exceeded its memory limit.
+common_causes:
+  - Memory limit too low
+  - Memory leak in application
+  - High memory usage
+debug_steps:
+  - kubectl describe pod <pod>
+  - Check memory limits and requests
+  - Review application memory usage
+  - Analyze memory metrics
+sources:
+  - Kubernetes Pod Lifecycle Docs

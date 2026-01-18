@@ -1,0 +1,20 @@
+error_name: Node Not Ready
+error_signature:
+  - "NodeNotReady"
+  - "Node status: NotReady"
+context: node
+meaning: >
+  Kubernetes node is not ready to accept pods.
+common_causes:
+  - Kubelet service down
+  - Network issues
+  - Disk pressure
+  - Memory pressure
+  - Container runtime issues
+debug_steps:
+  - kubectl describe node <node>
+  - Check kubelet status
+  - Review node conditions
+  - Check system resources
+sources:
+  - Kubernetes Node Management Docs

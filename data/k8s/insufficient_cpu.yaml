@@ -1,0 +1,18 @@
+error_name: Insufficient CPU
+error_signature:
+  - "Insufficient cpu"
+  - "0/X nodes are available"
+context: pod
+meaning: >
+  Pod cannot be scheduled due to insufficient CPU resources.
+common_causes:
+  - CPU requests exceed available resources
+  - Node CPU capacity exhausted
+  - Resource quotas limiting CPU
+debug_steps:
+  - kubectl describe pod <pod>
+  - kubectl top nodes
+  - Check CPU requests and limits
+  - Review resource quotas
+sources:
+  - Kubernetes Resource Management Docs

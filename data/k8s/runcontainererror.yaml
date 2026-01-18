@@ -1,0 +1,19 @@
+error_name: RunContainerError
+error_signature:
+  - "RunContainerError"
+context: pod
+meaning: >
+  Container failed to start after creation.
+common_causes:
+  - Invalid container command
+  - Missing executable
+  - Permission issues
+  - Port conflicts
+  - Invalid entrypoint
+debug_steps:
+  - kubectl logs <pod>
+  - kubectl describe pod <pod>
+  - Check container command and args
+  - Verify file permissions
+sources:
+  - Kubernetes Pod Lifecycle Docs

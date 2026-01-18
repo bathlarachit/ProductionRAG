@@ -1,0 +1,16 @@
+error_name: CrashLoopBackOff
+error_signature:
+  - "Back-off restarting failed container"
+context: pod
+meaning: >
+  Container repeatedly crashes after starting.
+common_causes:
+  - Application crash
+  - Missing configuration
+  - Dependency unavailable
+debug_steps:
+  - kubectl logs <pod>
+  - kubectl describe pod
+  - Check container command
+sources:
+  - Kubernetes Pod Lifecycle Docs

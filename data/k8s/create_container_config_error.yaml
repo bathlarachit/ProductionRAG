@@ -1,0 +1,18 @@
+error_name: CreateContainerConfigError
+error_signature:
+  - "CreateContainerConfigError"
+context: pod
+meaning: >
+  Failed to create container due to configuration errors.
+common_causes:
+  - Secret or ConfigMap missing
+  - Invalid volume configuration
+  - Environment variable issues
+  - Security context problems
+debug_steps:
+  - kubectl describe pod <pod>
+  - Verify secrets and configmaps exist
+  - Check volume mounts
+  - Review environment variables
+sources:
+  - Kubernetes Pod Lifecycle Docs

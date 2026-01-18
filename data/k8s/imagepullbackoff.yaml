@@ -1,0 +1,19 @@
+error_name: ImagePullBackOff
+error_signature:
+  - "Error pulling image"
+  - "ImagePullBackOff"
+context: pod
+meaning: >
+  Kubernetes cannot pull the container image from the registry.
+common_causes:
+  - Image name or tag incorrect
+  - Registry authentication failure
+  - Network connectivity issues
+  - Image does not exist
+debug_steps:
+  - kubectl describe pod <pod>
+  - Verify image name and tag
+  - Check registry credentials
+  - Test image pull manually
+sources:
+  - Kubernetes Pod Lifecycle Docs

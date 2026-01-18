@@ -1,0 +1,20 @@
+error_name: Failed Mount
+error_signature:
+  - "FailedMount"
+  - "MountVolume.SetUp failed"
+context: pod
+meaning: >
+  Failed to mount a volume to the pod.
+common_causes:
+  - PersistentVolumeClaim not bound
+  - Storage class issues
+  - Volume mount path issues
+  - Permission problems
+  - Storage backend unavailable
+debug_steps:
+  - kubectl describe pod <pod>
+  - kubectl get pvc
+  - Check volume mount configuration
+  - Verify storage class and provisioner
+sources:
+  - Kubernetes Storage Docs

@@ -1,0 +1,17 @@
+error_name: ErrImageNeverPull
+error_signature:
+  - "ErrImageNeverPull"
+context: pod
+meaning: >
+  Image pull policy is set to Never but image is not present locally.
+common_causes:
+  - ImagePullPolicy set to Never
+  - Image not pre-loaded on node
+  - Image name incorrect
+debug_steps:
+  - kubectl describe pod <pod>
+  - Check ImagePullPolicy setting
+  - Verify image exists on node
+  - Review pod spec
+sources:
+  - Kubernetes Pod Lifecycle Docs
